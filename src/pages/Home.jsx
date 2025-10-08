@@ -1,279 +1,340 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Button, Card } from "../components/ui";
+import { 
+  TrendingUp, 
+  Users, 
+  Heart, 
+  DollarSign, 
+  Lightbulb, 
+  Target, 
+  Brain, 
+  MessageCircle, 
+  Crown, 
+  Puzzle, 
+  Shield, 
+  Scale, 
+  BookOpen, 
+  Zap, 
+  Globe, 
+  Star, 
+  Compass, 
+  Camera, 
+  Palette, 
+  Leaf, 
+  Trophy, 
+  GraduationCap, 
+  Home as HomeIcon, 
+  Rocket 
+} from "lucide-react";
 
-// 25 topics with SNA-inspired calming colors
+// 25 topics with modern color schemes
 const topics = [
-  // Row 1 - Soft teal and sage variations
   {
     id: "personal-growth",
     title: "Personal Growth",
-    bg: "bg-slate-100",
-    textColor: "text-gray-800",
+    icon: TrendingUp,
+    gradient: "from-blue-500 to-purple-600",
+    bg: "bg-blue-50",
+    textColor: "text-blue-800",
   },
   {
     id: "career-development",
     title: "Career Development",
-    bg: "bg-teal-100",
-    textColor: "text-teal-800",
+    icon: Target,
+    gradient: "from-green-500 to-teal-600",
+    bg: "bg-green-50",
+    textColor: "text-green-800",
   },
   {
     id: "relationships",
     title: "Relationships",
-    bg: "bg-emerald-100",
-    textColor: "text-emerald-800",
+    icon: Users,
+    gradient: "from-pink-500 to-rose-600",
+    bg: "bg-pink-50",
+    textColor: "text-pink-800",
   },
   {
     id: "health-wellness",
     title: "Health & Wellness",
-    bg: "bg-cyan-100",
-    textColor: "text-cyan-800",
+    icon: Heart,
+    gradient: "from-red-500 to-pink-600",
+    bg: "bg-red-50",
+    textColor: "text-red-800",
   },
   {
     id: "finance-money",
     title: "Finance & Money",
-    bg: "bg-sna-800",
-    textColor: "text-white",
+    icon: DollarSign,
+    gradient: "from-yellow-500 to-orange-600",
+    bg: "bg-yellow-50",
+    textColor: "text-yellow-800",
   },
-
-  // Row 2 - Complementary soft colors
   {
     id: "creativity-innovation",
     title: "Creativity & Innovation",
-    bg: "bg-stone-100",
-    textColor: "text-stone-700",
+    icon: Lightbulb,
+    gradient: "from-purple-500 to-indigo-600",
+    bg: "bg-purple-50",
+    textColor: "text-purple-800",
   },
   {
     id: "productivity",
     title: "Productivity",
-    bg: "bg-teal-50",
-    textColor: "text-teal-700",
+    icon: Zap,
+    gradient: "from-cyan-500 to-blue-600",
+    bg: "bg-cyan-50",
+    textColor: "text-cyan-800",
   },
   {
     id: "mindfulness",
     title: "Mindfulness",
-    bg: "bg-slate-50",
-    textColor: "text-slate-700",
+    icon: Brain,
+    gradient: "from-indigo-500 to-purple-600",
+    bg: "bg-indigo-50",
+    textColor: "text-indigo-800",
   },
   {
     id: "communication",
     title: "Communication",
-    bg: "bg-emerald-50",
-    textColor: "text-emerald-700",
+    icon: MessageCircle,
+    gradient: "from-teal-500 to-green-600",
+    bg: "bg-teal-50",
+    textColor: "text-teal-800",
   },
   {
     id: "leadership",
     title: "Leadership",
-    bg: "bg-cyan-50",
-    textColor: "text-cyan-700",
+    icon: Crown,
+    gradient: "from-amber-500 to-yellow-600",
+    bg: "bg-amber-50",
+    textColor: "text-amber-800",
   },
-
-  // Row 3 - Medium tones
   {
     id: "problem-solving",
     title: "Problem Solving",
-    bg: "bg-gray-100",
-    textColor: "text-gray-700",
+    icon: Puzzle,
+    gradient: "from-slate-500 to-gray-600",
+    bg: "bg-slate-50",
+    textColor: "text-slate-800",
   },
   {
     id: "stress-management",
     title: "Stress Management",
-    bg: "bg-sna-500",
-    textColor: "text-white",
+    icon: Shield,
+    gradient: "from-emerald-500 to-green-600",
+    bg: "bg-emerald-50",
+    textColor: "text-emerald-800",
   },
   {
     id: "work-life-balance",
     title: "Work-Life Balance",
-    bg: "bg-teal-200",
-    textColor: "text-teal-800",
+    icon: Scale,
+    gradient: "from-violet-500 to-purple-600",
+    bg: "bg-violet-50",
+    textColor: "text-violet-800",
   },
   {
     id: "goal-setting",
     title: "Goal Setting",
-    bg: "bg-emerald-200",
-    textColor: "text-emerald-800",
+    icon: Target,
+    gradient: "from-orange-500 to-red-600",
+    bg: "bg-orange-50",
+    textColor: "text-orange-800",
   },
   {
     id: "learning",
     title: "Learning",
-    bg: "bg-cyan-200",
-    textColor: "text-cyan-800",
+    icon: BookOpen,
+    gradient: "from-sky-500 to-blue-600",
+    bg: "bg-sky-50",
+    textColor: "text-sky-800",
   },
-
-  // Row 4 - Balanced variations
   {
     id: "technology",
     title: "Technology",
-    bg: "bg-slate-200",
-    textColor: "text-slate-800",
+    icon: Globe,
+    gradient: "from-blue-500 to-cyan-600",
+    bg: "bg-blue-50",
+    textColor: "text-blue-800",
   },
   {
     id: "social-impact",
     title: "Social Impact",
-    bg: "bg-stone-200",
-    textColor: "text-stone-800",
+    icon: Star,
+    gradient: "from-rose-500 to-pink-600",
+    bg: "bg-rose-50",
+    textColor: "text-rose-800",
   },
   {
     id: "travel",
     title: "Travel",
-    bg: "bg-gray-50",
-    textColor: "text-gray-700",
+    icon: Compass,
+    gradient: "from-emerald-500 to-teal-600",
+    bg: "bg-emerald-50",
+    textColor: "text-emerald-800",
   },
   {
     id: "hobbies",
     title: "Hobbies",
-    bg: "bg-teal-100",
-    textColor: "text-teal-700",
+    icon: Camera,
+    gradient: "from-fuchsia-500 to-purple-600",
+    bg: "bg-fuchsia-50",
+    textColor: "text-fuchsia-800",
   },
   {
     id: "culture",
     title: "Culture",
-    bg: "bg-emerald-100",
-    textColor: "text-emerald-700",
+    icon: Palette,
+    gradient: "from-amber-500 to-orange-600",
+    bg: "bg-amber-50",
+    textColor: "text-amber-800",
   },
-
-  // Row 5 - Final harmonious set
   {
     id: "environment",
     title: "Environment",
-    bg: "bg-cyan-100",
-    textColor: "text-cyan-700",
+    icon: Leaf,
+    gradient: "from-green-500 to-emerald-600",
+    bg: "bg-green-50",
+    textColor: "text-green-800",
   },
   {
     id: "sports",
     title: "Sports",
-    bg: "bg-slate-100",
-    textColor: "text-slate-700",
+    icon: Trophy,
+    gradient: "from-red-500 to-orange-600",
+    bg: "bg-red-50",
+    textColor: "text-red-800",
   },
   {
     id: "education",
     title: "Education",
-    bg: "bg-stone-100",
-    textColor: "text-stone-700",
+    icon: GraduationCap,
+    gradient: "from-blue-500 to-indigo-600",
+    bg: "bg-blue-50",
+    textColor: "text-blue-800",
   },
   {
     id: "family",
     title: "Family",
-    bg: "bg-teal-50",
-    textColor: "text-teal-700",
+    icon: HomeIcon,
+    gradient: "from-pink-500 to-rose-600",
+    bg: "bg-pink-50",
+    textColor: "text-pink-800",
   },
   {
     id: "entrepreneurship",
     title: "Entrepreneurship",
-    bg: "bg-emerald-50",
-    textColor: "text-emerald-700",
+    icon: Rocket,
+    gradient: "from-purple-500 to-pink-600",
+    bg: "bg-purple-50",
+    textColor: "text-purple-800",
   },
 ];
 
-// Simple illustrations for each topic
-const getIllustration = (title, index) => {
-  const illustrations = {
-    "Personal Growth": (
-      <svg
-        className="w-16 h-16 mx-auto"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-      >
-        <path
-          d="M20 80 L30 80 L30 70 L40 70 L40 60 L50 60 L50 50 L60 50 L60 40 L70 40 L70 30 L80 30"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-        />
-        <circle cx="25" cy="75" r="2" />
-      </svg>
-    ),
-    "Career Development": (
-      <svg
-        className="w-16 h-16 mx-auto"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-      >
-        <rect x="30" y="45" width="40" height="25" rx="2" />
-        <circle cx="50" cy="30" r="8" />
-        <rect x="35" y="38" width="30" height="3" />
-      </svg>
-    ),
-    Relationships: (
-      <svg
-        className="w-16 h-16 mx-auto"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-      >
-        <path d="M30 50 Q40 40, 50 50 Q60 40, 70 50 Q60 60, 50 50 Q40 60, 30 50" />
-      </svg>
-    ),
-    "Health & Wellness": (
-      <svg
-        className="w-16 h-16 mx-auto"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-      >
-        <circle cx="50" cy="30" r="8" />
-        <path d="M35 45 Q50 35, 65 45 Q50 55, 35 45" />
-        <circle cx="40" cy="60" r="3" />
-        <circle cx="60" cy="60" r="3" />
-      </svg>
-    ),
-    "Finance & Money": (
-      <svg
-        className="w-16 h-16 mx-auto"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-      >
-        <rect x="20" y="70" width="60" height="10" />
-        <path d="M50 70 Q45 60, 40 50 Q45 40, 50 30 Q55 40, 60 50 Q55 60, 50 70" />
-        <circle cx="30" cy="75" r="3" />
-        <circle cx="70" cy="75" r="3" />
-      </svg>
-    ),
+export default function Home() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
   };
 
   return (
-    illustrations[title] || (
-      <div className="w-16 h-16 mx-auto rounded-full bg-current opacity-20 flex items-center justify-center">
-        <span className="text-2xl font-bold opacity-60">{title.charAt(0)}</span>
-      </div>
-    )
-  );
-};
+    <div className="min-h-screen py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Hero Section */}
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.h1 
+            className="text-6xl font-bold font-display bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-6"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            Insightful Writing
+          </motion.h1>
+          <motion.p 
+            className="text-xl text-surface-600 max-w-3xl mx-auto leading-relaxed mb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            Choose a topic that resonates with you and embark on a journey of self-reflection through guided writing exercises.
+          </motion.p>
+          <motion.div
+            className="inline-flex items-center space-x-2 text-sm text-surface-500"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <div className="w-2 h-2 bg-accent-500 rounded-full animate-pulse"></div>
+            <span>25 topics available</span>
+          </motion.div>
+        </motion.div>
 
-export default function Home() {
-  return (
-    <div className="min-h-screen bg-gray-50 py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            SNA Insightful Reads
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl">
-            Select a theme for your reflection. Each topic provides a unique set
-            of questions to guide your thoughts.
-          </p>
-        </div>
-
-        {/* Topics Grid - 25 topics */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {topics.map((topic, index) => (
-            <Link
-              key={topic.id}
-              to={`/article/${topic.id}`}
-              className="group block rounded-2xl hover:shadow-lg transition-all duration-300 overflow-hidden cursor-pointer"
-            >
-              <div
-                className={`${topic.bg} aspect-square p-6 flex flex-col items-center justify-center text-center relative`}
+        {/* Topics Grid */}
+        <motion.div 
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {topics.map((topic, index) => {
+            const IconComponent = topic.icon;
+            return (
+              <motion.div
+                key={topic.id}
+                variants={itemVariants}
+                whileHover={{ y: -8, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
               >
-                <div className="mb-4 opacity-60">
-                  {getIllustration(topic.title, index)}
-                </div>
-                <h3
-                  className={`text-lg font-semibold ${topic.textColor} group-hover:scale-105 transition-transform`}
-                >
-                  {topic.title}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+                <Link to={`/article/${topic.id}`} className="block">
+                  <Card hover className="p-6 h-full">
+                    <div className="flex flex-col items-center text-center space-y-4">
+                      <motion.div 
+                        className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${topic.gradient} flex items-center justify-center shadow-soft`}
+                        whileHover={{ rotate: 5, scale: 1.1 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <IconComponent className="w-8 h-8 text-white" />
+                      </motion.div>
+                      <h3 className="text-lg font-semibold text-surface-900 group-hover:text-primary-600 transition-colors">
+                        {topic.title}
+                      </h3>
+                      <motion.div
+                        className="w-full h-1 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        whileHover={{ scaleX: 1 }}
+                        initial={{ scaleX: 0 }}
+                      />
+                    </div>
+                  </Card>
+                </Link>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </div>
   );

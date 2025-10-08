@@ -1,39 +1,60 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { BookOpen, Home } from "lucide-react";
 
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-surface-50">
       {/* Header */}
-      <div className="bg-white shadow-sm">
+      <motion.div 
+        className="bg-white/80 backdrop-blur-sm shadow-soft border-b border-surface-200"
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2 cursor-pointer">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center transform rotate-45"
-                style={{ backgroundColor: "#63a29b" }}
+            <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
+              <motion.div
+                className="w-10 h-10 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 flex items-center justify-center shadow-soft group-hover:shadow-glow transition-all duration-300"
+                whileHover={{ scale: 1.05, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2 }}
               >
-                <div className="w-4 h-4 bg-white rounded-sm transform -rotate-45"></div>
-              </div>
-              <span className="text-xl font-semibold text-gray-900">
+                <BookOpen className="w-5 h-5 text-white" />
+              </motion.div>
+              <motion.span 
+                className="text-xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.2 }}
+              >
                 Insightful
-              </span>
+              </motion.span>
             </Link>
 
             {/* Navigation */}
-            <nav className="flex items-center space-x-8">
+            <nav className="flex items-center space-x-6">
               <Link
                 to="/"
-                className="text-gray-700 hover:text-gray-900 transition-colors font-medium cursor-pointer"
+                className="flex items-center space-x-2 text-surface-600 hover:text-primary-600 transition-all duration-200 font-medium cursor-pointer group"
               >
-                Articles
+                <Home className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <span>Home</span>
               </Link>
             </nav>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      <main className="flex-1">{children}</main>
+      <motion.main 
+        className="flex-1"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
+        {children}
+      </motion.main>
     </div>
   );
 }

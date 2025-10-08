@@ -1,5 +1,8 @@
 import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import Layout from "../components/Layout";
+import { Button, Card } from "../components/ui";
+import { ArrowRight, BookOpen, Clock } from "lucide-react";
 
 // Sample articles for each topic (300 words each)
 const articles = {
@@ -120,50 +123,86 @@ export default function Article() {
     <Layout>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Article Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div
+            className="inline-flex items-center space-x-2 text-sm text-surface-500 mb-4"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Reading Article</span>
+            <Clock className="w-4 h-4" />
+            <span>5 min read</span>
+          </motion.div>
+          
+          <motion.h1 
+            className="text-5xl font-bold font-display bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-6"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
             {article.title}
-          </h1>
-          <p className="text-gray-600">
-            Please read the article below, then click Next to answer questions
-            about it.
-          </p>
-        </div>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-xl text-surface-600 max-w-2xl mx-auto leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            Take a moment to read through this article. When you're ready, proceed to answer the guided questions that will help you reflect on the content.
+          </motion.p>
+        </motion.div>
 
         {/* Article Content */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-12">
-          <div className="prose prose-lg max-w-none">
-            <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-              {article.content}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
+          <Card className="p-8 mb-12">
+            <div className="prose prose-lg max-w-none">
+              <motion.div 
+                className="text-surface-700 leading-relaxed whitespace-pre-line"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 1.0 }}
+              >
+                {article.content}
+              </motion.div>
             </div>
-          </div>
-        </div>
+          </Card>
+        </motion.div>
 
         {/* Next Button */}
-        <div className="text-center">
-          <Link
+        <motion.div 
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.2 }}
+        >
+          <Button
+            as={Link}
             to={`/questions/${topicId}`}
-            className="inline-flex items-center px-8 py-3 font-medium rounded-lg transition-colors text-white shadow-lg hover:shadow-xl cursor-pointer"
-            style={{
-              background: "linear-gradient(to right, #63a29b, #275151)",
-            }}
+            variant="gradient"
+            size="lg"
+            className="inline-flex items-center min-w-[200px]"
           >
-            Next - Answer Questions
-            <svg
-              className="ml-2 w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            Continue to Questions
+            <motion.div
+              whileHover={{ x: 4 }}
+              transition={{ duration: 0.2 }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </Link>
-        </div>
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </motion.div>
+          </Button>
+        </motion.div>
       </div>
     </Layout>
   );

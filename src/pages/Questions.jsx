@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import Layout from "../components/Layout";
+import { Button, Card, Input } from "../components/ui";
+import { ChevronDown, ChevronUp, CheckCircle, Circle, Send } from "lucide-react";
 
 // 6 main questions, each with 3 sub-questions (18 total questions)
 const questionsStructure = [
@@ -100,127 +103,203 @@ export default function Questions() {
     <Layout>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Guided Response
-          </h1>
-          <p className="text-gray-600 mb-2">
-            Answer the questions below based on the article you just read.
-          </p>
-          <div className="text-sm text-gray-500">
-            Progress: {answeredCount} of {totalQuestions} questions answered
-          </div>
-        </div>
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.h1 
+            className="text-5xl font-bold font-display bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-6"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            Guided Reflection
+          </motion.h1>
+          
+          <motion.p 
+            className="text-xl text-surface-600 max-w-2xl mx-auto leading-relaxed mb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            Take your time to reflect on the article you just read. Answer the questions that resonate with you - there's no pressure to complete them all.
+          </motion.p>
+
+          <motion.div 
+            className="inline-flex items-center space-x-4 bg-white rounded-2xl px-6 py-4 shadow-soft border border-surface-200"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.6 }}
+          >
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-accent-500 rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-surface-700">Progress</span>
+            </div>
+            <div className="text-2xl font-bold text-primary-600">{answeredCount}</div>
+            <div className="text-surface-400">/</div>
+            <div className="text-surface-600">{totalQuestions}</div>
+          </motion.div>
+        </motion.div>
 
         {/* Progress Bar */}
-        <div className="mb-8">
-          <div className="bg-gray-200 rounded-full h-2">
-            <div
-              className="h-2 rounded-full transition-all duration-300"
-              style={{
-                width: `${(answeredCount / totalQuestions) * 100}%`,
-                background: "linear-gradient(to right, #63a29b, #275151)",
-              }}
-            ></div>
+        <motion.div 
+          className="mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
+          <div className="bg-surface-200 rounded-full h-3 overflow-hidden">
+            <motion.div
+              className="h-3 rounded-full bg-gradient-to-r from-primary-500 to-accent-500"
+              initial={{ width: 0 }}
+              animate={{ width: `${(answeredCount / totalQuestions) * 100}%` }}
+              transition={{ duration: 0.8, delay: 1.0 }}
+            />
           </div>
-        </div>
+        </motion.div>
 
         {/* Questions Accordion */}
-        <div className="space-y-4 mb-12">
-          {questionsStructure.map((questionGroup) => (
-            <div
-              key={questionGroup.id}
-              className="border border-gray-200 rounded-lg overflow-hidden"
-            >
-              {/* Main Question Header */}
-              <button
-                onClick={() => handleQuestionToggle(questionGroup.id)}
-                className="w-full px-6 py-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors flex items-center justify-between cursor-pointer"
+        <motion.div 
+          className="space-y-6 mb-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.2 }}
+        >
+          {questionsStructure.map((questionGroup, groupIndex) => {
+            const answeredInGroup = questionGroup.subQuestions.filter(
+              (_, index) => answers[`${questionGroup.id}-${index}`]?.trim().length > 0
+            ).length;
+            
+            return (
+              <motion.div
+                key={questionGroup.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.4 + groupIndex * 0.1 }}
               >
-                <span className="text-lg font-medium text-gray-900">
-                  {questionGroup.category}
-                </span>
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-500">
-                    {
-                      questionGroup.subQuestions.filter(
-                        (_, index) =>
-                          answers[`${questionGroup.id}-${index}`]?.trim()
-                            .length > 0
-                      ).length
-                    }{" "}
-                    / {questionGroup.subQuestions.length}
-                  </span>
-                  <svg
-                    className={`w-5 h-5 text-gray-400 transition-transform ${
-                      expandedQuestion === questionGroup.id ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                <Card className="overflow-hidden p-0">
+                  {/* Main Question Header */}
+                  <motion.button
+                    onClick={() => handleQuestionToggle(questionGroup.id)}
+                    className="w-full px-6 py-6 text-left bg-gradient-to-r from-primary-50 to-accent-50 hover:from-primary-100 hover:to-accent-100 transition-all duration-300 flex items-center justify-between cursor-pointer group"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </div>
-              </button>
-
-              {/* Sub-questions */}
-              {expandedQuestion === questionGroup.id && (
-                <div className="border-t border-gray-200 bg-white">
-                  {questionGroup.subQuestions.map((subQuestion, index) => (
-                    <div
-                      key={index}
-                      className="p-6 border-b border-gray-100 last:border-b-0"
-                    >
-                      <p className="text-gray-800 font-medium mb-4">
-                        {index + 1}. {subQuestion}
-                      </p>
-                      <textarea
-                        className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 resize-none cursor-text"
-                        rows={4}
-                        placeholder="Write your answer here..."
-                        value={answers[`${questionGroup.id}-${index}`] || ""}
-                        onChange={(e) =>
-                          handleAnswerChange(
-                            `${questionGroup.id}-${index}`,
-                            e.target.value
-                          )
-                        }
-                      />
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center space-x-2">
+                        {answeredInGroup === questionGroup.subQuestions.length ? (
+                          <CheckCircle className="w-6 h-6 text-green-500" />
+                        ) : answeredInGroup > 0 ? (
+                          <div className="w-6 h-6 rounded-full border-2 border-primary-500 flex items-center justify-center">
+                            <div className="w-3 h-3 bg-primary-500 rounded-full"></div>
+                          </div>
+                        ) : (
+                          <Circle className="w-6 h-6 text-surface-400" />
+                        )}
+                        <span className="text-xl font-semibold text-surface-900 group-hover:text-primary-700 transition-colors">
+                          {questionGroup.category}
+                        </span>
+                      </div>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+                    
+                    <div className="flex items-center space-x-4">
+                      <motion.div 
+                        className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-soft"
+                        animate={{ scale: expandedQuestion === questionGroup.id ? 1.05 : 1 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <span className="text-sm font-medium text-primary-600">
+                          {answeredInGroup} / {questionGroup.subQuestions.length}
+                        </span>
+                      </motion.div>
+                      
+                      <motion.div
+                        animate={{ rotate: expandedQuestion === questionGroup.id ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {expandedQuestion === questionGroup.id ? (
+                          <ChevronUp className="w-5 h-5 text-primary-600" />
+                        ) : (
+                          <ChevronDown className="w-5 h-5 text-surface-600" />
+                        )}
+                      </motion.div>
+                    </div>
+                  </motion.button>
+
+                  {/* Sub-questions */}
+                  <AnimatePresence>
+                    {expandedQuestion === questionGroup.id && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="border-t border-surface-200 bg-white"
+                      >
+                        {questionGroup.subQuestions.map((subQuestion, index) => (
+                          <motion.div
+                            key={index}
+                            className="p-6 border-b border-surface-100 last:border-b-0"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
+                          >
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                <span className="text-sm font-semibold text-primary-600">
+                                  {index + 1}
+                                </span>
+                              </div>
+                              <div className="flex-1">
+                                <p className="text-surface-800 font-medium mb-4 text-lg leading-relaxed">
+                                  {subQuestion}
+                                </p>
+                                <Input
+                                  as="textarea"
+                                  rows={4}
+                                  placeholder="Share your thoughts here..."
+                                  value={answers[`${questionGroup.id}-${index}`] || ""}
+                                  onChange={(e) =>
+                                    handleAnswerChange(
+                                      `${questionGroup.id}-${index}`,
+                                      e.target.value
+                                    )
+                                  }
+                                  className="resize-none"
+                                />
+                              </div>
+                            </div>
+                          </motion.div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </motion.div>
 
         {/* Submit Button */}
-        <div className="text-center">
-          <button
+        <motion.div 
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.8 }}
+        >
+          <Button
             onClick={handleSubmit}
             disabled={!canSubmit}
-            className={`px-8 py-3 font-medium rounded-lg transition-colors ${
-              canSubmit
-                ? "text-white shadow-lg hover:shadow-xl cursor-pointer"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"
-            }`}
-            style={
-              canSubmit
-                ? {
-                    background: "linear-gradient(to right, #63a29b, #275151)",
-                  }
-                : {}
-            }
+            variant="gradient"
+            size="lg"
+            className="min-w-[200px]"
           >
-            Submit All Answers
-          </button>
-        </div>
+            <Send className="mr-2 w-5 h-5" />
+            Submit Reflection
+          </Button>
+        </motion.div>
       </div>
     </Layout>
   );
